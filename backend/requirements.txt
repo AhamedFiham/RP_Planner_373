@@ -9,6 +9,13 @@ python-dotenv
 python-multipart
 Pillow
 
+# Diabetes: risk prediction and explanations
+numpy
+pandas
+scikit-learn
+joblib
+shap
+
 # Diet: food detection
 PyYAML
 ultralytics==8.4.182
