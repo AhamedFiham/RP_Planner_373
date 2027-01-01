@@ -4,13 +4,16 @@ import { createRetinopathyApi, artifactPath, errorMessage } from '../lib/retinop
 import { normalizeAnalysis, normalizeRecord } from '../lib/retinopathy/contract.js';
 import { CLASS_KEYS, percent, validateRetinalFile } from '../lib/retinopathy/constants.js';
 const distribution = Object.fromEntries(CLASS_KEYS.map((k,i)=>[k,i===2?.6:.1]));
-function response(label='Good',gate='proceed') { return { status:gate==='proceed'?'completed':'quality_rejected', assessment_id:'a'.repeat(24), image_quality:{ label, gate },
+const quality = (label,gate) => { const class_id=label==='Acceptable'?1:0; return { label, gate, class_id, confidence:.9, model_version:'test', probabilities:{ Unacceptable:class_id?.1:.9, Acceptable:class_id?.9:.1 } }; };
+function response(label='Acceptable',gate='proceed') { return { status:gate==='proceed'?'completed':'quality_rejected', assessment_id:'a'.repeat(24), image_quality:quality(label,gate),
  prediction:gate==='proceed'?{class_id:2,class_name:'Moderate NPDR',confidence:.6,is_calibrated:true,probabilities:distribution,model_version:'test'}:null,
  gradcam:{available:gate==='proceed',artifacts:{}},reliability:{status:'uncertain_prediction',requires_review:true},guidance:{message:'Review required'} }; }
-for(const label of ['Good','Usable']) test(`${label} accepted only by backend gate`,()=>assert.equal(normalizeAnalysis(response(label)).result.confidence,.6));
-for(const label of ['Reject','Usable']) test(`${label} rejected has no prediction`,()=>assert.equal(normalizeAnalysis(response(label,'reupload')).result,null));
+test('acceptable image keeps the backend prediction',()=>assert.equal(normalizeAnalysis(response()).result.confidence,.6));
+test('unacceptable image cannot proceed',()=>assert.throws(()=>normalizeAnalysis(response('Unacceptable'))));
+test('unacceptable image has no prediction',()=>assert.equal(normalizeAnalysis(response('Unacceptable','reupload')).result,null));
+test('acceptable image cannot be rejected',()=>assert.throws(()=>normalizeAnalysis(response('Acceptable','reupload'))));
 test('five classes retain numeric fractions and formatting',()=>{const r=normalizeAnalysis(response()).result;assert.deepEqual(r.probabilities,[.1,.1,.6,.1,.1]);assert.equal(percent(r.confidence),'60.0%');assert.equal(r.reliability.requires_review,true);});
-test('reject cannot contain severity',()=>{const r=response('Reject','reupload');r.prediction=response().prediction;assert.throws(()=>normalizeAnalysis(r));});
+test('reject cannot contain severity',()=>{const r=response('Unacceptable','reupload');r.prediction=response().prediction;assert.throws(()=>normalizeAnalysis(r));});
 test('reject invalid probabilities or class mapping',()=>{const r=response();r.prediction={...r.prediction,class_name:'No DR'};assert.throws(()=>normalizeAnalysis(r));r.prediction={...response().prediction,probabilities:{...distribution,no_dr:9}};assert.throws(()=>normalizeAnalysis(r));});
 test('uncalibrated status retained',()=>{const r=response();r.prediction.is_calibrated=false;assert.equal(normalizeAnalysis(r).result.calibrated,false);});
 test('partial response remains partial',()=>{const r=response();r.status='partial';r.gradcam.available=false;assert.equal(normalizeAnalysis(r).result.gradcam.available,false);});

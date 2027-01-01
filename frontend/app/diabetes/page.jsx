@@ -1,10 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import {
   Activity,
-  ArrowLeft,
   BarChart3,
   CheckCircle2,
   Database,
@@ -17,14 +15,16 @@ import {
   Stethoscope,
   UserCheck
 } from 'lucide-react';
+import DashboardShell from '@/components/dashboard/DashboardShell';
 import { useAuth } from '@/components/auth-provider';
 import { useDiabetesPrediction } from '@/hooks/useDiabetesPrediction';
 import DiabetesForm from '@/components/diabetes/DiabetesForm';
 import RiskResult from '@/components/diabetes/RiskResult';
 import RiskHistory from '@/components/diabetes/RiskHistory';
+import '@/components/diabetes/diabetes.css';
 
 export default function DiabetesRiskPredictionPage() {
-  const { token, user } = useAuth() || {};
+  const { token } = useAuth() || {};
   const {
     loading,
     error,
@@ -58,55 +58,8 @@ export default function DiabetesRiskPredictionPage() {
   const activeDisplayResult = selectedHistoricalResult || result;
 
   return (
-    <div className="min-h-screen bg-slate-50/70 text-slate-800">
-      {/* Top Clinical Navigation Bar */}
-      <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <Link
-              href="/dashboard"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-blue-700 bg-slate-100 hover:bg-slate-200/80 px-3 py-1.5 rounded-lg transition"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Portal Dashboard</span>
-            </Link>
-
-            <div className="h-5 w-[1px] bg-slate-200 hidden sm:block"></div>
-
-            <div className="flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow-sm">
-                R1
-              </span>
-              <div>
-                <h1 className="text-sm font-bold text-slate-900 leading-tight m-0">
-                  Explainable Diabetes Risk Prediction
-                </h1>
-                <p className="text-[11px] text-slate-500 m-0">
-                  Smart Diabetes Prediction & Personalized Care System
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              ML Service Online
-            </span>
-            {user?.name && (
-              <div className="hidden md:flex items-center gap-2 pl-3 border-l border-slate-200 text-xs">
-                <div className="w-6 h-6 rounded-full bg-blue-100 text-blue-800 font-bold flex items-center justify-center text-[10px]">
-                  {user.name.charAt(0)}
-                </div>
-                <span className="font-semibold text-slate-700">{user.name}</span>
-              </div>
-            )}
-          </div>
-        </div>
-      </header>
-
-      {/* Main Body */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <DashboardShell title="Diabetes Prediction">
+      <div className="diabetes-scope dashboard-inner space-y-6">
         {/* Navigation Tabs Bar */}
         <div className="flex items-center gap-2 bg-slate-200/60 p-1 rounded-2xl w-fit border border-slate-200">
           <button
@@ -325,7 +278,7 @@ export default function DiabetesRiskPredictionPage() {
             </div>
           </div>
         )}
-      </main>
-    </div>
+      </div>
+    </DashboardShell>
   );
 }

@@ -6,12 +6,10 @@ from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import FileResponse
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from jose import JWTError, jwt
 from pydantic import ValidationError
 from starlette.datastructures import UploadFile
 
-from app.api import auth
+from app.api.dependencies import current_workspace
 from app.database.repositories import wound_repository as repository
 from app.schemas.wound_schema import AnalysisCreate, PatientCreate, ProgressImageUpdate, VisitCreate, WoundCreate, WoundStatusUpdate
 from app.models.wound_registry import InvalidModelSelection, registry
@@ -20,24 +18,6 @@ from app.services.wound_service import MAX_IMAGE_BYTES, validate_image
 from app.services.wound_progress_service import progress_for_wound, select_progress_image
 
 router = APIRouter(prefix="/wound", tags=["wound"])
-bearer = HTTPBearer(auto_error=False)
-
-
-def current_workspace(credentials: HTTPAuthorizationCredentials | None = Depends(bearer)):
-    """Use the existing signed-in account as the clinic workspace boundary."""
-    if credentials is None or credentials.scheme.lower() != "bearer":
-        raise HTTPException(status_code=401, detail="Sign in to access clinic records.", headers={"WWW-Authenticate": "Bearer"})
-    try:
-        payload = jwt.decode(credentials.credentials, auth.SECRET, algorithms=[auth.ALGORITHM], options={"require_exp": True, "require_sub": True})
-        owner = payload.get("sub")
-        if not isinstance(owner, str) or not owner:
-            raise JWTError("Missing account")
-    except JWTError:
-        raise HTTPException(status_code=401, detail="Your session is invalid or expired. Sign in again.", headers={"WWW-Authenticate": "Bearer"})
-    if auth.find(owner) is None:
-        raise HTTPException(status_code=401, detail="This account no longer exists. Sign in again.")
-    return owner
-
 
 def timestamp():
     return datetime.now(timezone.utc).isoformat()

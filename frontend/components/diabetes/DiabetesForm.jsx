@@ -264,20 +264,20 @@ export default function DiabetesForm({ onSubmit, loading, error }) {
       {/* Main Clinical Assessment Input Form */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
         {/* Form Title Banner */}
-        <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-6 text-white">
+        <div className="bg-white px-6 py-5 border-b border-slate-200">
           <div className="flex items-center gap-2 mb-1">
-            <span className="p-1.5 bg-blue-500/20 text-blue-300 rounded-lg border border-blue-400/30">
+            <span className="p-1.5 bg-blue-50 text-blue-700 rounded-lg border border-blue-100">
               <Stethoscope className="w-4 h-4" />
             </span>
-            <span className="text-xs font-semibold tracking-wider uppercase text-blue-300 font-mono">
+            <span className="text-xs font-semibold tracking-wider uppercase text-blue-700">
               Patient Assessment Form
             </span>
           </div>
-          <h2 className="text-xl font-bold tracking-tight text-white m-0">
+          <h2 className="text-xl font-bold tracking-tight text-slate-900 m-0">
             Biomarkers & Health History
           </h2>
-          <p className="text-slate-300 text-xs mt-1 m-0">
-            All fields marked with <span className="text-rose-400">*</span> are mandatory for machine learning inference.
+          <p className="text-slate-500 text-xs mt-1 m-0">
+            All fields marked with <span className="text-rose-600">*</span> are mandatory for machine learning inference.
           </p>
         </div>
 

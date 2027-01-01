@@ -1,5 +1,6 @@
 """Exact-match fast-food and glucose-aware meal guidance."""
 import csv, json
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -8,12 +9,13 @@ CONFIG_PATH = ROOT / 'config/diet_glucose_guidance.json'
 ALIASES_PATH = ROOT / 'config/diet_fast_food_aliases.json'
 
 def _bool(v): return str(v).strip().lower() == 'true'
-def _load():
+@lru_cache(maxsize=1)
+def all_foods():
+    """Read on first use so a missing local dataset cannot stop the whole backend."""
     with CSV_PATH.open(encoding='utf-8-sig', newline='') as f: rows=list(csv.DictReader(f))
     ids=[r['fast_food_id'] for r in rows]; names=[r['food_name'] for r in rows]
     if len(ids)!=len(set(ids)) or len(names)!=len(set(names)): raise ValueError('Fast-food IDs and names must be unique')
     return {r['food_name']: r for r in rows}
-FOODS = _load()
 ALIASES = json.loads(ALIASES_PATH.read_text())
 CONFIG = json.loads(CONFIG_PATH.read_text())
 
@@ -34,7 +36,7 @@ def glucose_state(value, unit='mg/dL'):
 def guidance_for(food_name, current_glucose, glucose_unit='mg/dL'):
     state, mg=glucose_state(current_glucose, glucose_unit)
     matched=ALIASES.get(food_name, food_name)
-    row=FOODS.get(matched)
+    row=all_foods().get(matched)
     base={'matched_food_name': matched if row else None, 'display_name': row.get('display_name') if row else None,
           'category': row.get('category') if row else None, 'is_fast_food': bool(row), 'guidance_available': bool(row),
           'fried_food': _bool(row.get('fried_food')) if row else False, 'dessert': _bool(row.get('dessert')) if row else False,
@@ -55,5 +57,3 @@ def guidance_for(food_name, current_glucose, glucose_unit='mg/dL'):
         labels={'portion_control':'Watch Your Portion','limit_or_modify':'Choose Carefully','avoid_or_rare':'Best as an Occasional Choice'}
         base['guidance_title']=labels.get(row.get('general_action'),'Meal Guidance'); base['guidance_message']=row.get('in_range_message') or row.get('general_action')
     return base
-
-def all_foods(): return FOODS

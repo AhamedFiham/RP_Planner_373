@@ -243,7 +243,7 @@ def test_19_database_persistence_and_retrieval():
     )
     res = diabetes_service.process_assessment(patient, user_email="test_patient_19@example.com")
     assert res.id is not None
-    saved = diabetes_repository.get_assessment_by_id(res.id)
+    saved = diabetes_repository.get_assessment_by_id(res.id, "test_patient_19@example.com")
     assert saved is not None
     assert saved["id"] == res.id
     assert saved["prediction"]["label"] == res.prediction.label
@@ -251,7 +251,7 @@ def test_19_database_persistence_and_retrieval():
 
 
 def test_20_historical_assessment_retrieval():
-    history = diabetes_service.get_history(limit=5)
+    history = diabetes_service.get_history("test_patient_19@example.com", limit=5)
     assert isinstance(history, list)
     assert len(history) > 0
     print(f"Test 20 Passed: Retrieved {len(history)} historical assessments.")

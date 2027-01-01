@@ -4,7 +4,6 @@ from typing import Any, Optional
 import joblib
 import numpy as np
 import pandas as pd
-import shap
 from pydantic import BaseModel, Field
 
 from app.schemas.diabetes_schema import DiabetesPatientInput
@@ -72,6 +71,7 @@ class DiabetesExplainabilityService:
             clf = self._pipeline.named_steps["classifier"]
             preproc = self._pipeline.named_steps["preprocessor"]
             self._feature_names = get_feature_names(preproc)
+            import shap  # Loaded on first use: slow to import and only needed here.
             self._explainer = shap.TreeExplainer(clf)
 
     def explain_prediction(self, patient: DiabetesPatientInput, predicted_prob: float) -> ExplainabilityResult:

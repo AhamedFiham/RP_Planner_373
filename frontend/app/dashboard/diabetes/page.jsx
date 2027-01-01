@@ -24,6 +24,7 @@ import {
 import DashboardShell from '@/components/dashboard/DashboardShell';
 import { useAuth } from '@/components/auth-provider';
 import { fetchDiabetesHistory } from '@/lib/diabetes-api';
+import '@/components/diabetes/diabetes.css';
 
 export default function DiabetesDashboardPage() {
   const { token, user } = useAuth() || {};
@@ -50,42 +51,16 @@ export default function DiabetesDashboardPage() {
 
   return (
     <DashboardShell title="Diabetes Risk Assessment Workspace" hideSidebar>
-      <div className="max-w-6xl mx-auto space-y-8 py-4">
-        {/* Hero Welcome Banner */}
-        <section className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-8 text-white shadow-xl relative overflow-hidden">
-          <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-radial from-blue-500/10 to-transparent pointer-events-none"></div>
-
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
-            <div className="space-y-2 max-w-2xl">
-              <div className="flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-400/30 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-blue-400" />
-                  Explainable AI & WHO Clinical Engine
-                </span>
-                <span className="text-xs text-slate-400 font-mono">Component 1</span>
-              </div>
-
-              <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white m-0">
-                Diabetes Risk Assessment Workspace
-              </h1>
-
-              <p className="text-slate-300 text-xs md:text-sm m-0 leading-relaxed">
-                Welcome back{user?.name ? `, ${user.name}` : ''}. Evaluate clinical biomarkers, generate patient-specific SHAP explainability insights, and receive personalized diabetes prevention guidance.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <Link
-                href="/diabetes"
-                className="px-6 py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm rounded-xl shadow-lg shadow-blue-900/40 hover:shadow-xl transition flex items-center gap-2 shrink-0"
-              >
-                <span>Start Risk Assessment</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
+      <div className="dashboard-inner">
+        <section className="dashboard-welcome">
+          <div>
+            <p className="dashboard-kicker">YOUR DIABETES WORKSPACE</p>
+            <h2>Diabetes Risk Assessment</h2>
+            <p>Welcome back{user?.username ? `, ${user.username}` : ''}. Enter your health markers to see your estimated risk and what influences it.</p>
           </div>
+          <Link className="button" href="/diabetes">Start Risk Assessment <ArrowRight size={16} /></Link>
         </section>
-
+        <div className="diabetes-scope space-y-8">
         {/* Dashboard Grid Overview */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Card 1: Latest Assessment Status */}
@@ -311,6 +286,7 @@ export default function DiabetesDashboardPage() {
             </div>
           </section>
         )}
+        </div>
       </div>
     </DashboardShell>
   );

@@ -95,11 +95,11 @@ class DiabetesRepository:
 
         return record_id
 
-    def get_history(self, user_email: Optional[str] = None, limit: int = 30) -> list[dict[str, Any]]:
+    def get_history(self, user_email: str, limit: int = 30) -> list[dict[str, Any]]:
         # If MongoDB is configured
         if _mongo_col is not None:
             try:
-                query = {"user_email": user_email} if user_email else {}
+                query = {"user_email": user_email}
                 cursor = _mongo_col.find(query, {"_id": 0}).sort("timestamp", -1).limit(limit)
                 return list(cursor)
             except Exception:
@@ -107,16 +107,10 @@ class DiabetesRepository:
 
         # SQLite query
         with _get_sqlite_connection() as conn:
-            if user_email:
-                cur = conn.execute(
-                    "SELECT * FROM diabetes_assessments WHERE user_email = ? ORDER BY timestamp DESC LIMIT ?",
-                    (user_email, limit)
-                )
-            else:
-                cur = conn.execute(
-                    "SELECT * FROM diabetes_assessments ORDER BY timestamp DESC LIMIT ?",
-                    (limit,)
-                )
+            cur = conn.execute(
+                "SELECT * FROM diabetes_assessments WHERE user_email = ? ORDER BY timestamp DESC LIMIT ?",
+                (user_email, limit)
+            )
             rows = cur.fetchall()
 
         results = []
@@ -139,17 +133,17 @@ class DiabetesRepository:
             })
         return results
 
-    def get_assessment_by_id(self, assessment_id: str) -> Optional[dict[str, Any]]:
+    def get_assessment_by_id(self, assessment_id: str, user_email: str) -> Optional[dict[str, Any]]:
         if _mongo_col is not None:
             try:
-                doc = _mongo_col.find_one({"id": assessment_id}, {"_id": 0})
+                doc = _mongo_col.find_one({"id": assessment_id, "user_email": user_email}, {"_id": 0})
                 if doc:
                     return doc
             except Exception:
                 pass
 
         with _get_sqlite_connection() as conn:
-            cur = conn.execute("SELECT * FROM diabetes_assessments WHERE id = ?", (assessment_id,))
+            cur = conn.execute("SELECT * FROM diabetes_assessments WHERE id = ? AND user_email = ?", (assessment_id, user_email))
             r = cur.fetchone()
             if not r:
                 return None

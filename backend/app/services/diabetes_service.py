@@ -149,11 +149,11 @@ class DiabetesService:
             input=patient.model_dump()
         )
 
-    def get_history(self, user_email: Optional[str] = None, limit: int = 30) -> list[dict[str, Any]]:
+    def get_history(self, user_email: str, limit: int = 30) -> list[dict[str, Any]]:
         return diabetes_repository.get_history(user_email=user_email, limit=limit)
 
-    def get_assessment(self, assessment_id: str) -> Optional[dict[str, Any]]:
-        return diabetes_repository.get_assessment_by_id(assessment_id)
+    def get_assessment(self, assessment_id: str, user_email: str) -> Optional[dict[str, Any]]:
+        return diabetes_repository.get_assessment_by_id(assessment_id, user_email)
 
 
 diabetes_service = DiabetesService()
