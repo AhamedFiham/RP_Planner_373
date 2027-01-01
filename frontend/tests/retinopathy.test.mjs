@@ -34,3 +34,11 @@ test('aborted requests propagate without success',async()=>{
  const previous=global.fetch;global.fetch=async()=>{throw new DOMException('Aborted','AbortError');};
  try{await assert.rejects(()=>createRetinopathyApi('test').health(),{name:'AbortError'});}finally{global.fetch=previous;}
 });
+
+test('every API method the retinopathy pages call exists on the client',async()=>{
+ const {readdir,readFile}=await import('node:fs/promises');const folder=new URL('../components/retinopathy/',import.meta.url);
+ const files=[...(await readdir(folder)).filter(name=>name.endsWith('.jsx')).map(name=>new URL(name,folder)),new URL('../hooks/useRetinopathyAnalysis.js',import.meta.url)];
+ const client=createRetinopathyApi('test');const used=new Set();
+ for(const file of files)for(const [,method] of (await readFile(file,'utf8')).matchAll(/\bapi\.(\w+)\(/g))used.add(method);
+ assert.ok(used.size>0);for(const method of used)assert.equal(typeof client[method],'function',`api.${method} is missing`);
+});
