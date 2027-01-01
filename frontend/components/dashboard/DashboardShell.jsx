@@ -10,10 +10,10 @@ import {
 } from 'lucide-react';
 
 const healthTools = [
-  { href: '/dashboard/diabetes', label: 'Diabetes Prediction', icon: Activity },
-  { href: '/dashboard/retinopathy', label: 'Retinopathy Analysis', icon: Eye },
-  { href: '/dashboard/wound', label: 'Wound Healing', icon: ShieldCheck },
-  { href: '/dashboard/diet', label: 'Diet Planner', icon: Utensils },
+  { href: '/dashboard/diabetes', workspace: '/diabetes', label: 'Diabetes Prediction', icon: Activity },
+  { href: '/dashboard/retinopathy', workspace: '/retinopathy', label: 'Retinopathy Analysis', icon: Eye },
+  { href: '/dashboard/wound', workspace: '/dfu', label: 'Wound Healing', icon: ShieldCheck },
+  { href: '/dashboard/diet', workspace: '/diet', label: 'Diet Planner', icon: Utensils },
 ];
 
 const healthLinks = [
@@ -53,7 +53,7 @@ export default function DashboardShell({ children, title, contentAs: ContentElem
         <nav className="dashboard-nav" aria-label="Dashboard navigation">
           <NavLink href={dashboard} label="My Dashboard" icon={Home} active={pathname === dashboard} onClick={closeMenu} />
           <p className="nav-label">AI Health Tools</p>
-          {healthTools.map(tool => <NavLink key={tool.href} {...tool} active={pathname === tool.href || (tool.href === '/dashboard/wound' && pathname === '/dfu')} onClick={closeMenu} />)}
+          {healthTools.map(({ workspace, ...tool }) => <NavLink key={tool.href} {...tool} active={pathname === tool.href || pathname === workspace} onClick={closeMenu} />)}
           <p className="nav-label">My Health</p>
           {healthLinks.map(link => <NavLink key={link.label} {...link} onClick={closeMenu} />)}
         </nav><button className="dashboard-logout" type="button" onClick={logout}><X size={17} /> Sign out</button>
