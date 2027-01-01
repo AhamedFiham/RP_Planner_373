@@ -8,3 +8,7 @@ email-validator
 python-dotenv
 python-multipart
 Pillow
+
+# Diet: food detection
+PyYAML
+ultralytics==8.4.182

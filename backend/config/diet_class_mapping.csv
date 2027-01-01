@@ -1,0 +1,228 @@
+source_dataset,source_class_id,source_class_name,canonical_class_name,include,reason
+drinks,0,Apple_Juice,Apple_Juice,True,Formatting only; preparation distinctions retained
+drinks,1,Avocado_Juice,Avocado_Juice,True,Formatting only; preparation distinctions retained
+drinks,2,Falooda,Falooda,True,Formatting only; preparation distinctions retained
+drinks,3,Fresh_Milk,Fresh_Milk,True,Formatting only; preparation distinctions retained
+drinks,4,King_Coconut,King_Coconut,True,Formatting only; preparation distinctions retained
+drinks,5,Lime_Juice,Lime_Juice,True,Formatting only; preparation distinctions retained
+drinks,6,Mango_Juice,Mango_Juice,True,Formatting only; preparation distinctions retained
+drinks,7,Milk_Tea,Milk_Tea,True,Formatting only; preparation distinctions retained
+drinks,8,Plain_Tea,Plain_Tea,True,Formatting only; preparation distinctions retained
+drinks,9,Soft_Drinks,Soft_Drinks,True,Formatting only; preparation distinctions retained
+fruits,0,Apple,Apple,True,Formatting only; preparation distinctions retained
+fruits,1,Avocado,Avocado,True,Formatting only; preparation distinctions retained
+fruits,2,Banana,Banana,True,Formatting only; preparation distinctions retained
+fruits,3,Green_Apple,Green_Apple,True,Formatting only; preparation distinctions retained
+fruits,4,Guava,Guava,True,Formatting only; preparation distinctions retained
+fruits,5,Mango,Mango,True,Formatting only; preparation distinctions retained
+fruits,6,Orange,Orange,True,Formatting only; preparation distinctions retained
+fruits,7,Papaya,Papaya,True,Formatting only; preparation distinctions retained
+fruits,8,Pineapple,Pineapple,True,Formatting only; preparation distinctions retained
+fruits,9,Watermelon,Watermelon,True,Formatting only; preparation distinctions retained
+fruits,10,Wood_Apple,Wood_Apple,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,0,Basmathi Rice,Basmati_Rice,True,Explicit reviewed alias
+sl_food_v2i_yolov8,1,Bean Curry,Bean_Curry,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,2,Beat,Beetroot,True,Explicit reviewed alias
+sl_food_v2i_yolov8,3,Bitter Gourd Curry,Bitter_Gourd_Curry,True,Explicit reviewed alias
+sl_food_v2i_yolov8,4,Boiled Eggs,Boiled_Eggs,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,5,Brinjal,Brinjal,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,6,Capsicum Curry,Capsicum_Curry,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,7,Cashew Nuwt curry,Cashew_Nut_Curry,True,Explicit reviewed alias
+sl_food_v2i_yolov8,8,Cauliflower curry,Cauliflower_Curry,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,9,Chicken,Chicken,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,10,Coconut Relish,Coconut_Relish,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,11,Cucumber,Cucumber,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,12,Cutlet,Cutlet,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,13,Dhal Curry,Dhal_Curry,True,Explicit reviewed alias
+sl_food_v2i_yolov8,14,Dried Halmasso,Dried_Halmasso,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,15,Fish AmbulThiyal,Fish_Ambulthiyal,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,16,Fish Curry,Fish_Curry,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,17,Fried Potato,Fried_Potato,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,18,Fried Sprat,Fried_Sprat,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,19,Grilled Fish,Grilled_Fish,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,20,Lunu Miris,Lunu_Miris,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,21,Mallum,Mallum,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,22,Mango Curry,Mango_Curry,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,23,Meat Curry,Meat_Curry,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,24,Omlet,Omelette,True,Explicit reviewed alias
+sl_food_v2i_yolov8,25,Pappadam,Pappadam,True,Explicit reviewed alias
+sl_food_v2i_yolov8,26,Pea Curry,Pea_Curry,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,27,Polos Ambula,Polos_Ambula,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,28,Potato MilkyCurry,Potato_Milky_Curry,True,Explicit reviewed alias
+sl_food_v2i_yolov8,29,Pumpkin Curry,Pumpkin_Curry,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,30,Shrimp Curry,Shrimp_Curry,True,Explicit reviewed alias
+sl_food_v2i_yolov8,31,Soya Curry,Soya_Curry,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,32,Vegetable Salad,Vegetable_Salad,True,Formatting only; preparation distinctions retained
+sl_food_v2i_yolov8,33,White Rice,White_Rice,True,Explicit reviewed alias
+sl_food_v2i_yolov8,34,json,,False,Metadata label
+sl_meal_recognition_v1i_coco_segmentation,0,Meal-items,,False,"COCO parent category, not a food"
+sl_meal_recognition_v1i_coco_segmentation,1,Basmathi Rice,Basmati_Rice,True,Explicit reviewed alias
+sl_meal_recognition_v1i_coco_segmentation,2,Bean Curry,Bean_Curry,True,Formatting only; preparation distinctions retained
+sl_meal_recognition_v1i_coco_segmentation,3,Beat,Beetroot,True,Explicit reviewed alias
+sl_meal_recognition_v1i_coco_segmentation,4,Bitter Gourd Curry,Bitter_Gourd_Curry,True,Explicit reviewed alias
+sl_meal_recognition_v1i_coco_segmentation,5,Boiled Eggs,Boiled_Eggs,True,Formatting only; preparation distinctions retained
+sl_meal_recognition_v1i_coco_segmentation,6,Brinjal,Brinjal,True,Formatting only; preparation distinctions retained
+sl_meal_recognition_v1i_coco_segmentation,7,Capsicum Curry,Capsicum_Curry,True,Formatting only; preparation distinctions retained
+sl_meal_recognition_v1i_coco_segmentation,8,Cashew Nuwt curry,Cashew_Nut_Curry,True,Explicit reviewed alias
+sl_meal_recognition_v1i_coco_segmentation,9,Cauliflower curry,Cauliflower_Curry,True,Formatting only; preparation distinctions retained
+sl_meal_recognition_v1i_coco_segmentation,10,Chicken,Chicken,True,Formatting only; preparation distinctions retained
+sl_meal_recognition_v1i_coco_segmentation,11,Coconut Relish,Coconut_Relish,True,Formatting only; preparation distinctions retained
+sl_meal_recognition_v1i_coco_segmentation,12,Cucumber,Cucumber,True,Formatting only; preparation distinctions retained
+sl_meal_recognition_v1i_coco_segmentation,13,Cutlet,Cutlet,True,Formatting only; preparation distinctions retained
+sl_meal_recognition_v1i_coco_segmentation,14,Dhal Curry,Dhal_Curry,True,Explicit reviewed alias
+sl_meal_recognition_v1i_coco_segmentation,15,Dried Halmasso,Dried_Halmasso,True,Formatting only; preparation distinctions retained
+sl_meal_recognition_v1i_coco_segmentation,16,Fish AmbulThiyal,Fish_Ambulthiyal,True,Formatting only; preparation distinctions retained
+sl_meal_recognition_v1i_coco_segmentation,17,Fish Curry,Fish_Curry,True,Formatting only; preparation distinctions retained
+sl_meal_recognition_v1i_coco_segmentation,18,Fried Potato,Fried_Potato,True,Formatting only; preparation distinctions retained
+sl_meal_recognition_v1i_coco_segmentation,19,Fried Sprat,Fried_Sprat,True,Formatting only; preparation distinctions retained
+sl_meal_recognition_v1i_coco_segmentation,20,Grilled Fish,Grilled_Fish,True,Formatting only; preparation distinctions retained
+sl_meal_recognition_v1i_coco_segmentation,21,Lunu Miris,Lunu_Miris,True,Formatting only; preparation distinctions retained
+sl_meal_recognition_v1i_coco_segmentation,22,Mallum,Mallum,True,Formatting only; preparation distinctions retained
+sl_meal_recognition_v1i_coco_segmentation,23,Mango Curry,Mango_Curry,True,Formatting only; preparation distinctions retained
+sl_meal_recognition_v1i_coco_segmentation,24,Meat Curry,Meat_Curry,True,Formatting only; preparation distinctions retained
+sl_meal_recognition_v1i_coco_segmentation,25,Omlet,Omelette,True,Explicit reviewed alias
+sl_meal_recognition_v1i_coco_segmentation,26,Pappadam,Pappadam,True,Explicit reviewed alias
+sl_meal_recognition_v1i_coco_segmentation,27,Pea Curry,Pea_Curry,True,Formatting only; preparation distinctions retained
+sl_meal_recognition_v1i_coco_segmentation,28,Polos Ambula,Polos_Ambula,True,Formatting only; preparation distinctions retained
+sl_meal_recognition_v1i_coco_segmentation,29,Potato MilkyCurry,Potato_Milky_Curry,True,Explicit reviewed alias
+sl_meal_recognition_v1i_coco_segmentation,30,Pumpkin Curry,Pumpkin_Curry,True,Formatting only; preparation distinctions retained
+sl_meal_recognition_v1i_coco_segmentation,31,Shrimp Curry,Shrimp_Curry,True,Explicit reviewed alias
+sl_meal_recognition_v1i_coco_segmentation,32,Soya Curry,Soya_Curry,True,Formatting only; preparation distinctions retained
+sl_meal_recognition_v1i_coco_segmentation,33,Vegetable Salad,Vegetable_Salad,True,Formatting only; preparation distinctions retained
+sl_meal_recognition_v1i_coco_segmentation,34,White Rice,White_Rice,True,Explicit reviewed alias
+sl_meal_recognition_v1i_coco_segmentation,35,json,,False,Metadata label
+sri_lankan_dishes_v2i_yolov8,0,dhal_curry,Dhal_Curry,True,Explicit reviewed alias
+sri_lankan_dishes_v2i_yolov8,1,fish_curry,Fish_Curry,True,Formatting only; preparation distinctions retained
+sri_lankan_dishes_v2i_yolov8,2,milk_rice,Kiribath,True,Explicit reviewed alias
+food_detect_v1i_yolov8,0,Dhal Curry,Dhal_Curry,True,Explicit reviewed alias
+food_detect_v1i_yolov8,1,Fish Curry,Fish_Curry,True,Formatting only; preparation distinctions retained
+food_detect_v1i_yolov8,2,Gotukola Mallum,Gotukola_Sambol,True,User-requested merge into Gotukola_Sambol; verify preparation distinction
+food_detect_v1i_yolov8,3,Hoppers,Hoppers,True,Formatting only; preparation distinctions retained
+food_detect_v1i_yolov8,4,Kiribath,Kiribath,True,Explicit reviewed alias
+food_detect_v1i_yolov8,5,Kottu,Kottu,True,Formatting only; preparation distinctions retained
+food_detect_v1i_yolov8,6,Lunu sambol,Lunu_Sambol,True,Formatting only; preparation distinctions retained
+food_detect_v1i_yolov8,7,Pittu,Pittu,True,Formatting only; preparation distinctions retained
+food_detect_v1i_yolov8,8,Pol Sambol,Coconut_Sambol,True,Explicit reviewed alias
+food_detect_v1i_yolov8,9,String Hoppers,String_Hoppers,True,Formatting only; preparation distinctions retained
+food_detect_v1i_yolov8,10,Watalappam,Watalappam,True,Explicit reviewed alias
+food_detetct2_v1i_yolov8,0,Beetroot,Beetroot,True,Explicit reviewed alias
+food_detetct2_v1i_yolov8,1,Bonchi,Bonchi,True,Formatting only; preparation distinctions retained
+food_detetct2_v1i_yolov8,2,Chicken Curry,Chicken_Curry,True,Formatting only; preparation distinctions retained
+food_detetct2_v1i_yolov8,3,Dhal Curry,Dhal_Curry,True,Explicit reviewed alias
+food_detetct2_v1i_yolov8,4,Hoppers,Hoppers,True,Formatting only; preparation distinctions retained
+food_detetct2_v1i_yolov8,5,Kavum,Kavum,True,Formatting only; preparation distinctions retained
+food_detetct2_v1i_yolov8,6,Kokis,Kokis,True,Formatting only; preparation distinctions retained
+food_detetct2_v1i_yolov8,7,Milk Rice,Kiribath,True,Explicit reviewed alias
+sri_lankan_food_detection_v2i_yolov8,0,Carrot,Carrot,True,Formatting only; preparation distinctions retained
+sri_lankan_food_detection_v2i_yolov8,1,Egg,Egg,True,Formatting only; preparation distinctions retained
+sri_lankan_food_detection_v2i_yolov8,2,Gotukola sambol,Gotukola_Sambol,True,Explicit reviewed alias
+sri_lankan_food_detection_v2i_yolov8,3,Snake Gourd,Snake_Gourd,True,Formatting only; preparation distinctions retained
+sri_lankan_food_detection_v2i_yolov8,4,Tempered Sprats,Tempered_Sprats,True,Explicit reviewed alias
+sri_lankan_food_detection_v2i_yolov8,5,beans,Beans,True,Formatting only; preparation distinctions retained
+sri_lankan_food_detection_v2i_yolov8,6,dhal,Dhal_Curry,True,Explicit reviewed alias
+sri_lankan_food_detection_v2i_yolov8,7,fish,Fish,True,Formatting only; preparation distinctions retained
+sri_lankan_food_detection_v2i_yolov8,8,long_beans,Long_Beans,True,Formatting only; preparation distinctions retained
+sri_lankan_food_detection_v2i_yolov8,9,mukunuwenna_mallum,Mukunuwenna_Mallum,True,Formatting only; preparation distinctions retained
+sri_lankan_food_detection_v2i_yolov8,10,onions,Onions,True,Formatting only; preparation distinctions retained
+sri_lankan_food_detection_v2i_yolov8,11,potato,Potato,True,Formatting only; preparation distinctions retained
+sri_lankan_food_detection_v2i_yolov8,12,white_rice,White_Rice,True,Explicit reviewed alias
+sri_lankan_food_detection_v2i_yolov8,13,yellow_rice,Yellow_Rice,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,0,Ashplantain Curry,Ashplantain_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,1,Beef Curry,Beef_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,2,Beetroot Curry,Beetroot_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,3,Bittergourd Curry,Bitter_Gourd_Curry,True,Explicit reviewed alias
+vision_project_v11i_yolov8,4,Black Chicken Curry,Black_Chicken_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,5,Boiled Cowpea,Boiled_Cowpea,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,6,Boiled jackfruit,Boiled_Jackfruit,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,7,Brinjol Curry,Brinjal_Curry,True,Explicit reviewed alias
+vision_project_v11i_yolov8,8,Butter cake,Butter_Cake,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,9,Cabbage Curry,Cabbage_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,10,Canned Fish curry,Canned_Fish_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,11,Chicken Curry,Chicken_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,12,Chicken Kottu,Chicken_Kottu,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,13,Chickpeas,Chickpeas,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,14,Chili Paste,Chili_Paste,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,15,Coconut Roti,Coconut_Roti,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,16,Coconut Sambol,Coconut_Sambol,True,Explicit reviewed alias
+vision_project_v11i_yolov8,17,Common Mallum,Common_Mallum,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,18,Corn flakes,Corn_Flakes,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,19,Crab Curry,Crab_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,20,Curb,,False,Unknown meaning; quarantine pending manual review
+vision_project_v11i_yolov8,21,Cuttlefish curry,Cuttlefish_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,22,Del Curry,,False,Unknown meaning; quarantine pending manual review
+vision_project_v11i_yolov8,23,Devilled chicken,Devilled_Chicken,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,24,Dhal Curry,Dhal_Curry,True,Explicit reviewed alias
+vision_project_v11i_yolov8,25,Dried Fish Curry,Dried_Fish_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,26,Fish Curry,Fish_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,27,Fish cutlets,Fish_Cutlets,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,28,Flavourd mild cartoons,,False,Unknown meaning; quarantine pending manual review
+vision_project_v11i_yolov8,29,French Fries,French_Fries,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,30,Fresh Milk,Fresh_Milk,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,31,Fried Rice,Fried_Rice,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,32,Gotukola Sambol,Gotukola_Sambol,True,Explicit reviewed alias
+vision_project_v11i_yolov8,33,Green Beans Curry,Green_Beans_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,34,Greengram boiled,Greengram_Boiled,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,35,Ice cream,Ice_Cream,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,36,Icing cake,Icing_Cake,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,37,Jackfruit Curry,Jackfruit_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,38,Jam,Jam,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,39,Jelly,Jelly,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,40,Keselmuwa Curry,Keselmuwa_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,41,Kohila Curry,Kohila_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,42,Kotu Roti,Kotu_Roti,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,43,Leeks Curry,Leeks_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,44,Manioc boiled,Manioc_Boiled,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,45,Milk packet,Milk_Packet,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,46,Milk rice,Kiribath,True,Explicit reviewed alias
+vision_project_v11i_yolov8,47,Muesli,Muesli,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,48,Mushroom Curry,Mushroom_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,49,Mutton Curry,Mutton_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,50,Oats,Oats,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,51,Okra Curry,Okra_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,52,Organ meat curry,Organ_Meat_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,53,Papadam,Pappadam,True,Explicit reviewed alias
+vision_project_v11i_yolov8,54,Pasta,Pasta,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,55,Pastuerized Milk,Pasteurized_Milk,True,Explicit reviewed alias
+vision_project_v11i_yolov8,56,Peanut,Peanut,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,57,Pineapple,Pineapple,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,58,Pitu Red,Red_Pittu,True,Explicit reviewed alias
+vision_project_v11i_yolov8,59,Pitu white,White_Pittu,True,Explicit reviewed alias
+vision_project_v11i_yolov8,60,Plain Thosai,Plain_Thosai,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,61,Polished Rice,White_Rice,True,Explicit reviewed alias
+vision_project_v11i_yolov8,62,Polos Curry,Polos_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,63,Pork Curry,Pork_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,64,Potato Curry,Potato_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,65,Potato Tempered,Potato_Tempered,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,66,Prawn curry,Shrimp_Curry,True,Explicit reviewed alias
+vision_project_v11i_yolov8,67,Pudding,Pudding,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,68,Pumpkin Curry,Pumpkin_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,69,Raddish Curry,Radish_Curry,True,Explicit reviewed alias
+vision_project_v11i_yolov8,70,Red String Hoppers,Red_String_Hoppers,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,71,Roti,Roti,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,72,Samaposha,Samaposha,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,73,Sausage,Sausage,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,74,Set yoghurt,Set_Yoghurt,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,75,Snakegourd Curry,Snakegourd_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,76,Soy milk,Soy_Milk,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,77,Soya Curry,Soya_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,78,Sprats tempered,Tempered_Sprats,True,Explicit reviewed alias
+vision_project_v11i_yolov8,79,Spring Onion,Spring_Onion,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,80,String Hoppers,String_Hoppers,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,81,Sweet Potato,Sweet_Potato,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,82,Thosai,Thosai,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,83,Tibbatu Mallum,Tibbatu_Mallum,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,84,Tomato sauce,Tomato_Sauce,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,85,Unpolished Rice,Unpolished_Rice,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,86,Vegetable Chopsuey,Vegetable_Chopsuey,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,87,Vegetable Salad,Vegetable_Salad,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,88,Vegetable soup,Vegetable_Soup,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,89,Wada,Wada,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,90,Watalappan,Watalappam,True,Explicit reviewed alias
+vision_project_v11i_yolov8,91,White String Hoppers,White_String_Hoppers,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,92,White fish curry,White_Fish_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,93,Yellow Rice,Yellow_Rice,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,94,Yougurt Molk,Yoghurt_Milk,True,Explicit reviewed alias
+vision_project_v11i_yolov8,95,bread,Bread,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,96,noodles,Noodles,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,97,sour fish curry,Sour_Fish_Curry,True,Formatting only; preparation distinctions retained
+vision_project_v11i_yolov8,98,spoon,,False,Non-food object
