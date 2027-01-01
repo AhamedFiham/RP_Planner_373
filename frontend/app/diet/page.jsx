@@ -34,8 +34,8 @@ export default function DietPage() {
   return (
     <DashboardShell title="Nutrition & Diet">
       <div className={styles.workspace}>
-        <Link className={styles.back} href="/dashboard/diet">
-          <ArrowLeft size={15} /> Back to Diet Dashboard
+        <Link className={styles.back} href="/dashboard">
+          <ArrowLeft size={15} /> Back to Dashboard
         </Link>
         <header className={styles.header}>
           <h2>Understand your meal</h2>

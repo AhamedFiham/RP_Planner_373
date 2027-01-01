@@ -6,6 +6,9 @@ const nextConfig = {
     return [
       { source: '/dfu', destination: '/dashboard/wound', permanent: false },
       { source: '/wound', destination: '/dashboard/wound', permanent: false },
+      { source: '/dashboard/diabetes', destination: '/diabetes', permanent: false },
+      { source: '/dashboard/retinopathy', destination: '/retinopathy', permanent: false },
+      { source: '/dashboard/diet', destination: '/diet', permanent: false },
       { source: '/retino', destination: '/retinopathy', permanent: false },
     ];
   },

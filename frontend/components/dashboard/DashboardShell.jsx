@@ -10,10 +10,10 @@ import {
 } from 'lucide-react';
 
 const healthTools = [
-  { href: '/dashboard/diabetes', workspace: '/diabetes', label: 'Diabetes Prediction', icon: Activity },
-  { href: '/dashboard/retinopathy', workspace: '/retinopathy', label: 'Retinopathy Analysis', icon: Eye },
+  { href: '/diabetes', label: 'Diabetes Prediction', icon: Activity },
+  { href: '/retinopathy', label: 'Retinopathy Analysis', icon: Eye },
   { href: '/dashboard/wound', label: 'Wound Healing', icon: ShieldCheck },
-  { href: '/dashboard/diet', workspace: '/diet', label: 'Diet Planner', icon: Utensils },
+  { href: '/diet', label: 'Diet Planner', icon: Utensils },
 ];
 
 const healthLinks = [
@@ -38,7 +38,7 @@ function NavLink({ href, label, icon: Icon, active = false, onClick }) {
 export default function DashboardShell({ children, title, contentAs: ContentElement = 'main', showSkipLink = true, hideSidebar = false }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const { user, logout, dashboard = '/dashboard' } = useAuth() || {};
+  const { user, logout } = useAuth() || {};
   const closeMenu = () => setOpen(false);
 
   return (
@@ -51,9 +51,9 @@ export default function DashboardShell({ children, title, contentAs: ContentElem
           <button className="sidebar-close" type="button" onClick={closeMenu} aria-label="Close menu"><X size={20} /></button>
         </div>
         <nav className="dashboard-nav" aria-label="Dashboard navigation">
-          <NavLink href={dashboard} label="My Dashboard" icon={Home} active={pathname === dashboard} onClick={closeMenu} />
+          <NavLink href="/dashboard" label="My Dashboard" icon={Home} active={pathname === '/dashboard'} onClick={closeMenu} />
           <p className="nav-label">AI Health Tools</p>
-          {healthTools.map(({ workspace, ...tool }) => <NavLink key={tool.href} {...tool} active={pathname === tool.href || pathname === workspace} onClick={closeMenu} />)}
+          {healthTools.map(tool => <NavLink key={tool.href} {...tool} active={pathname === tool.href} onClick={closeMenu} />)}
           <p className="nav-label">My Health</p>
           {healthLinks.map(link => <NavLink key={link.label} {...link} onClick={closeMenu} />)}
         </nav><button className="dashboard-logout" type="button" onClick={logout}><X size={17} /> Sign out</button>

@@ -32,12 +32,12 @@ feature; move code both need into `components/`. Change shared files only in a
 separate, agreed pull request.
 
 `/dfu` and `/wound` redirect to `/dashboard/wound`; `/retino` redirects to
-`/retinopathy`. The redirects are in `next.config.mjs`.
+`/retinopathy`. `/dashboard/diabetes`, `/dashboard/retinopathy` and
+`/dashboard/diet` redirect to the feature page itself. The redirects are in `next.config.mjs`.
 
 ## Patient Diet pages
 
-`/dashboard/diet` provides Nutrition & Diet, an Analyze My Meal link, and honest
-empty states for Latest Meal Assessment, Nutrition Summary and Meal History.
+`/dashboard/diet` redirects to `/diet`, the meal analysis page.
 `/diet` preserves the application shell, sidebar and navy/green design system.
 
 1. Choose or drop a JPG/JPEG, PNG or WebP meal photo (up to 10 MiB and 20 million pixels).

@@ -3,7 +3,15 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 
-const safeDashboard = (value) => ['/dashboard', '/dashboard/diabetes', '/dashboard/retinopathy', '/dashboard/wound', '/dashboard/diet'].includes(value) ? value : '/dashboard';
+// Page opened after sign-in. Accounts store a /dashboard/<tool> address; open the tool itself.
+const startPages = {
+  '/dashboard': '/dashboard',
+  '/dashboard/wound': '/dashboard/wound',
+  '/dashboard/diabetes': '/diabetes',
+  '/dashboard/retinopathy': '/retinopathy',
+  '/dashboard/diet': '/diet',
+};
+const safeDashboard = (value) => startPages[value] || (Object.values(startPages).includes(value) ? value : '/dashboard');
 
 const AuthContext = createContext(null);
 export const useAuth = () => useContext(AuthContext);
