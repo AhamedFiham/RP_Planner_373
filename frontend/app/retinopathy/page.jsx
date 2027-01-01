@@ -1,4 +1,4 @@
-import RetinopathyAnalysis from '@/components/retinopathy/RetinopathyAnalysis';
+import RetinopathyAnalysis from '@/features/retinopathy/components/RetinopathyAnalysis';
 
 export const metadata = { title: 'Retinopathy Analysis' };
 

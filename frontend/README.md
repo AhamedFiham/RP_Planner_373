@@ -14,6 +14,26 @@ http://127.0.0.1:3000 and sign in. `NEXT_PUBLIC_API_URL` uses the existing login
 configuration; override it in `.env.local` and restart Next.js when needed.
 Backend CORS must allow the frontend origin.
 
+## Folder structure
+
+```text
+app/                  Routes only: each page loads a feature
+features/
+  wound/              components, hooks and lib for wound monitoring
+  diet/               components, hooks and lib for diet planning
+  diabetes/           components, hooks and lib for diabetes prediction
+  retinopathy/        components, hooks and lib for retinopathy analysis
+components/           Shared by every feature: sign-in state and dashboard layout
+tests/                Node tests (npm test)
+```
+
+Work inside your own feature folder. A feature must not import from another
+feature; move code both need into `components/`. Change shared files only in a
+separate, agreed pull request.
+
+`/dfu` and `/wound` redirect to `/dashboard/wound`; `/retino` redirects to
+`/retinopathy`. The redirects are in `next.config.mjs`.
+
 ## Patient Diet pages
 
 `/dashboard/diet` provides Nutrition & Diet, an Analyze My Meal link, and honest

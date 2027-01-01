@@ -5,9 +5,6 @@ import { usePathname } from 'next/navigation';
 
 export default function WorkspaceShell({ children }) {
   const pathname = usePathname();
-  const isDfu = pathname === '/dfu';
-
-  if (isDfu) return children;
 
   return (
     <>
@@ -19,15 +16,15 @@ export default function WorkspaceShell({ children }) {
           </Link>
           <nav className="home-nav" aria-label="Research sections">
             <Link href="/dashboard">Dashboard</Link>
-            <Link href="/dfu" aria-current={isDfu ? 'page' : undefined}>DFU</Link>
-            <Link href="/retino" aria-current={pathname === '/retino' ? 'page' : undefined}>Retinopathy</Link>
+            <Link href="/dashboard/wound">DFU</Link>
+            <Link href="/retinopathy">Retinopathy</Link>
             <Link href="/members/1" aria-current={pathname === '/members/1' ? 'page' : undefined}>Member 1</Link>
             <Link href="/members/2" aria-current={pathname === '/members/2' ? 'page' : undefined}>Member 2</Link>
             <Link href="/members/3" aria-current={pathname === '/members/3' ? 'page' : undefined}>Member 3</Link>
           </nav>
         </div>
       </header>
-      <main id="main-content" className={isDfu ? 'dfu-main' : 'container'} tabIndex={-1}>{children}</main>
+      <main id="main-content" className="container" tabIndex={-1}>{children}</main>
       <footer className="home-footer">
         <span>DiabeticCARE</span>
         <span>Student research project</span>

@@ -19,7 +19,7 @@ Open http://127.0.0.1:3000.
 
 ## Wound clinic workflow
 
-The wound workspace at `/dashboard/wound` (also available at `/dfu`) now supports
+The wound workspace at `/dashboard/wound` (`/dfu` redirects there) now supports
 separate patients, multiple wounds per patient, and persistent dated visit images.
 Run the backend as described in `backend/README.md`; install its updated
 requirements and restart it after pulling this change.

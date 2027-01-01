@@ -1,5 +1,5 @@
-import DfuWorkspace from '@/components/dfu-workspace';
+import WoundWorkspace from '@/features/wound/components/WoundWorkspace';
 
 export const metadata = { title: 'Wound Clinic' };
 
-export default function Page() { return <DfuWorkspace />; }
+export default function Page() { return <WoundWorkspace />; }

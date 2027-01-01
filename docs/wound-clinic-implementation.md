@@ -36,7 +36,7 @@ See `backend/README.md` for endpoints, storage settings, and upload limits.
 ## Step 2 — Clinic screens and progress interface (implemented)
 
 Open `/dashboard/wound` from the existing wound login/dashboard navigation.
-`/dfu` opens the same workspace, and `/wound` redirects there.
+`/dfu` and `/wound` redirect there.
 
 1. Create or search for a patient in the patient list.
 2. Assign a wound, then select it from the wound selector.

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { compareTissues, positionVisits, tissueSegments, visitDay } from '../lib/wound-trends.mjs';
+import { compareTissues, positionVisits, tissueSegments, visitDay } from '../features/wound/lib/wound-trends.mjs';
 
 const point = (visit_id, visit_date, value, status = 'ready') => ({ visit_id, visit_date, status, percentages: value === null ? null : { granulation: value } });
 

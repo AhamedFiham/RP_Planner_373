@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createRetinopathyApi, artifactPath, errorMessage } from '../lib/retinopathy/api.js';
-import { normalizeAnalysis, normalizeRecord } from '../lib/retinopathy/contract.js';
-import { CLASS_KEYS, percent, validateRetinalFile } from '../lib/retinopathy/constants.js';
+import { createRetinopathyApi, artifactPath, errorMessage } from '../features/retinopathy/lib/api.js';
+import { normalizeAnalysis, normalizeRecord } from '../features/retinopathy/lib/contract.js';
+import { CLASS_KEYS, percent, validateRetinalFile } from '../features/retinopathy/lib/constants.js';
 const distribution = Object.fromEntries(CLASS_KEYS.map((k,i)=>[k,i===2?.6:.1]));
 const quality = (label,gate) => { const class_id=label==='Acceptable'?1:0; return { label, gate, class_id, confidence:.9, model_version:'test', probabilities:{ Unacceptable:class_id?.1:.9, Acceptable:class_id?.9:.1 } }; };
 function response(label='Acceptable',gate='proceed') { return { status:gate==='proceed'?'completed':'quality_rejected', assessment_id:'a'.repeat(24), image_quality:quality(label,gate),
@@ -36,8 +36,8 @@ test('aborted requests propagate without success',async()=>{
 });
 
 test('every API method the retinopathy pages call exists on the client',async()=>{
- const {readdir,readFile}=await import('node:fs/promises');const folder=new URL('../components/retinopathy/',import.meta.url);
- const files=[...(await readdir(folder)).filter(name=>name.endsWith('.jsx')).map(name=>new URL(name,folder)),new URL('../hooks/useRetinopathyAnalysis.js',import.meta.url)];
+ const {readdir,readFile}=await import('node:fs/promises');const folder=new URL('../features/retinopathy/components/',import.meta.url);
+ const files=[...(await readdir(folder)).filter(name=>name.endsWith('.jsx')).map(name=>new URL(name,folder)),new URL('../features/retinopathy/hooks/useRetinopathyAnalysis.js',import.meta.url)];
  const client=createRetinopathyApi('test');const used=new Set();
  for(const file of files)for(const [,method] of (await readFile(file,'utf8')).matchAll(/\bapi\.(\w+)\(/g))used.add(method);
  assert.ok(used.size>0);for(const method of used)assert.equal(typeof client[method],'function',`api.${method} is missing`);

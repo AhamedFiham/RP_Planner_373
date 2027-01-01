@@ -2,13 +2,13 @@
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import DashboardShell from '@/components/dashboard/DashboardShell';
-import MealImageUpload from '@/components/diet/MealImageUpload';
-import DetectionImage from '@/components/diet/DetectionImage';
-import FoodDetectionResult from '@/components/diet/FoodDetectionResult';
-import useDietMealGuidance from '@/hooks/useDietMealGuidance';
+import MealImageUpload from '@/features/diet/components/MealImageUpload';
+import DetectionImage from '@/features/diet/components/DetectionImage';
+import FoodDetectionResult from '@/features/diet/components/FoodDetectionResult';
+import useDietMealGuidance from '@/features/diet/hooks/useDietMealGuidance';
 import { useState } from 'react';
-import { validateGlucoseInput } from '@/lib/diet-detection';
-import styles from '@/components/diet/food-detection.module.css';
+import { validateGlucoseInput } from '@/features/diet/lib/diet-detection';
+import styles from '@/features/diet/components/food-detection.module.css';
 
 export default function DietPage() {
   const [glucose, setGlucose] = useState('');

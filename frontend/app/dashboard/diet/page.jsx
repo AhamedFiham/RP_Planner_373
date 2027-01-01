@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, Utensils, Leaf, History, ImagePlus } from 'lucide-react';
 import DashboardShell from '@/components/dashboard/DashboardShell';
-import styles from '@/components/diet/food-detection.module.css';
+import styles from '@/features/diet/components/food-detection.module.css';
 
 export const metadata = { title: 'Nutrition & Diet' };
 export default function Page() {

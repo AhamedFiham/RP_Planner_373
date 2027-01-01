@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { boxPosition, foodLabel, validateMealFile, validateDetectionResponse } from '../lib/diet-detection.js';
-import { detectMeal } from '../lib/api.js';
+import { boxPosition, foodLabel, validateMealFile, validateDetectionResponse } from '../features/diet/lib/diet-detection.js';
+import { detectMeal } from '../features/diet/lib/api.js';
 const detection = { class_id: 9, food_name: 'Chicken_Curry', confidence: .73, bounding_box: { x1: 10, y1: 5, x2: 80, y2: 40 } };
 const response = () => ({ success: true, detection_count: 1, detections: [structuredClone(detection)], image_width: 100, image_height: 50 });
 test('valid JPG, JPEG, PNG and WebP files', () => {
@@ -31,8 +31,8 @@ for (const status of [400,500]) test(`API ${status} uses a safe error message`, 
 test('unavailable backend is handled',async()=>{const original=globalThis.fetch;try{globalThis.fetch=async()=>{throw new TypeError('Failed to fetch');};await assert.rejects(detectMeal(new File(['x'],'meal.png')),/unavailable/);}finally{globalThis.fetch=original;}});
 test('cancellation propagates for stale-request handling',async()=>{const original=globalThis.fetch;try{globalThis.fetch=async()=>{throw new DOMException('Aborted','AbortError');};await assert.rejects(detectMeal(new File(['x'],'meal.png')),e=>e.name==='AbortError');}finally{globalThis.fetch=original;}});
 
-import { validatePortionResponse, visibleAreaLabel, portionMethodLabel } from '../lib/diet-detection.js';
-import { estimateMealPortions } from '../lib/api.js';
+import { validatePortionResponse, visibleAreaLabel, portionMethodLabel } from '../features/diet/lib/diet-detection.js';
+import { estimateMealPortions } from '../features/diet/lib/api.js';
 const portion = {method:'area_based',relative_area:.094,count:null,portion_category:'Needs Calibration',estimated_grams:null,validated:false};
 const portions = () => ({...response(),foods:[{...detection,portion:{...portion}}],portion_summary:[{class_id:9,food_name:'Chicken_Curry',...portion}]});
 test('portion labels match the research baseline display',()=>{
@@ -61,7 +61,7 @@ test('portion API uploads original file once to the new endpoint',async()=>{
  }finally{globalThis.fetch=original;}
 });
 
-import { groupedPortionFoods, visualPortionLabel, portionCategoryCounts } from '../lib/diet-detection.js';
+import { groupedPortionFoods, visualPortionLabel, portionCategoryCounts } from '../features/diet/lib/diet-detection.js';
 test('duplicate boxes remain intact while portion cards group by food',()=>{
  const detections=[{...detection,class_id:13,food_name:'Cutlet',confidence:.7},{...detection,class_id:13,food_name:'Cutlet',confidence:.8}];
  const before=JSON.stringify(detections);
@@ -82,8 +82,8 @@ test('visual labels keep categories and safely handle unsupported cases',()=>{
  assert.equal(groupedPortionFoods([detection],[])[0].portion.portion_category,'Unknown');
 });
 
-import { PRIMARY_NUTRIENTS, FULL_NUTRIENTS, nutrientValue, referenceBasis, mappingLabel, validateNutritionRecords } from '../lib/nutrition-reference.js';
-import { mapMealNutrition } from '../lib/api.js';
+import { PRIMARY_NUTRIENTS, FULL_NUTRIENTS, nutrientValue, referenceBasis, mappingLabel, validateNutritionRecords } from '../features/diet/lib/nutrition-reference.js';
+import { mapMealNutrition } from '../features/diet/lib/api.js';
 function nutritionFixture(overrides={}) {
  return {...Object.fromEntries([...PRIMARY_NUTRIENTS,...FULL_NUTRIENTS].map(([key])=>[key,null])),nutrition_basis:'per_100g',mapping_status:'matched_full',data_completeness:'full_macro_micro',original_serving_quantity:null,...overrides};
 }
@@ -111,8 +111,8 @@ test('one nutrition upload uses image field and preserves grouped nutrition',asy
  }finally{globalThis.fetch=original;}
 });
 
-import { servingWeightLabel, validateConsumedResponse } from '../lib/consumed-nutrition.js';
-import { estimateMealConsumedNutrition } from '../lib/api.js';
+import { servingWeightLabel, validateConsumedResponse } from '../features/diet/lib/consumed-nutrition.js';
+import { estimateMealConsumedNutrition } from '../features/diet/lib/api.js';
 function consumedFixture(available=false){
  const food={...detection,portion:{...portion},nutrition:nutritionFixture({energy_kcal:120})};
  const serving_weight={serving_method:'portion_category',estimated_serving_weight_g:available?50:null,serving_weight_status:available?'available':'needs_reference',validated:available,source_name:available?'TEST ONLY':null,source_reference:available?'TEST ONLY':null};
@@ -139,8 +139,8 @@ test('one consumed-nutrition upload goes to new endpoint and older helpers remai
 test('small positive nutrient values are not rounded into fake zeros',()=>{assert.equal(nutrientValue(.0004,'g'),'0.0004 g');});
 
 
-import { nutritionDetailGroups } from '../lib/nutrition-reference.js';
-import { patientAnalysisError } from '../lib/diet-detection.js';
+import { nutritionDetailGroups } from '../features/diet/lib/nutrition-reference.js';
+import { patientAnalysisError } from '../features/diet/lib/diet-detection.js';
 test('patient nutrition accordion groups available values and preserves source zero',()=>{
  const value=nutritionFixture({energy_kcal:120,vitamin_a_ug:0,calcium_mg:10});
  const groups=nutritionDetailGroups(value);
@@ -154,8 +154,8 @@ test('patient errors avoid backend/model terminology',()=>{
  assert.match(patientAnalysisError('Check your connection'),/connection/);
 });
 
-import { validateGlucoseInput } from '../lib/diet-detection.js';
-import { analyzeMealGuidance } from '../lib/api.js';
+import { validateGlucoseInput } from '../features/diet/lib/diet-detection.js';
+import { analyzeMealGuidance } from '../features/diet/lib/api.js';
 
 function guidanceFixture(glucoseState = 'not_low', guidanceAvailable = true, consumedAvailable = false) {
  const base = consumedFixture(consumedAvailable);
@@ -310,8 +310,8 @@ test('analyzeMealGuidance sends multipart with current_glucose and unit', async 
  }
 });
 
-import { validateGIRecords, giValueLabel, giCategoryLabel, giExplanation } from '../lib/gi-reference.js';
-import { mapMealGI } from '../lib/api.js';
+import { validateGIRecords, giValueLabel, giCategoryLabel, giExplanation } from '../features/diet/lib/gi-reference.js';
+import { mapMealGI } from '../features/diet/lib/api.js';
 
 test('GI value display formats correctly', () => {
  assert.equal(giValueLabel(73.2), 'GI 73');

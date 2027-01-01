@@ -17,11 +17,11 @@ import {
 } from 'lucide-react';
 import DashboardShell from '@/components/dashboard/DashboardShell';
 import { useAuth } from '@/components/auth-provider';
-import { useDiabetesPrediction } from '@/hooks/useDiabetesPrediction';
-import DiabetesForm from '@/components/diabetes/DiabetesForm';
-import RiskResult from '@/components/diabetes/RiskResult';
-import RiskHistory from '@/components/diabetes/RiskHistory';
-import '@/components/diabetes/diabetes.css';
+import { useDiabetesPrediction } from '@/features/diabetes/hooks/useDiabetesPrediction';
+import DiabetesForm from '@/features/diabetes/components/DiabetesForm';
+import RiskResult from '@/features/diabetes/components/RiskResult';
+import RiskHistory from '@/features/diabetes/components/RiskHistory';
+import '@/features/diabetes/components/diabetes.css';
 
 export default function DiabetesRiskPredictionPage() {
   const { token } = useAuth() || {};

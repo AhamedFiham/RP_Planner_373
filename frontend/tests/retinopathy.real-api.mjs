@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
-import { createRetinopathyApi } from '../lib/retinopathy/api.js';
+import { createRetinopathyApi } from '../features/retinopathy/lib/api.js';
 const base=process.env.NEXT_PUBLIC_API_URL;
 if (!process.env.RETINO_DISPOSABLE_TEST || !base) throw new Error('Use the disposable integration runner.');
 const password='TestOnly9'+randomUUID(),email=`test-${randomUUID()}@example.com`;

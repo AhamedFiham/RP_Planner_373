@@ -6,6 +6,7 @@
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1",
+    "test": "node --test tests/*.test.mjs",
     "test:diet": "node --test tests/diet-detection.test.mjs"
   },
   "dependencies": {

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { prepareVisitComparison } from '../lib/visit-comparison.mjs';
+import { prepareVisitComparison } from '../features/wound/lib/visit-comparison.mjs';
 
 const point = (id, status = 'pending') => ({ visit_id: id, image_id: `photo-${id}`, visit_date: `2026-10-${id}`, status });
 

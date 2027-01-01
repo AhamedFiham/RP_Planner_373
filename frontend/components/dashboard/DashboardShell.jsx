@@ -12,7 +12,7 @@ import {
 const healthTools = [
   { href: '/dashboard/diabetes', workspace: '/diabetes', label: 'Diabetes Prediction', icon: Activity },
   { href: '/dashboard/retinopathy', workspace: '/retinopathy', label: 'Retinopathy Analysis', icon: Eye },
-  { href: '/dashboard/wound', workspace: '/dfu', label: 'Wound Healing', icon: ShieldCheck },
+  { href: '/dashboard/wound', label: 'Wound Healing', icon: ShieldCheck },
   { href: '/dashboard/diet', workspace: '/diet', label: 'Diet Planner', icon: Utensils },
 ];
 

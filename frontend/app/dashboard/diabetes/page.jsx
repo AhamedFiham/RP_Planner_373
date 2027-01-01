@@ -23,8 +23,8 @@ import {
 } from 'lucide-react';
 import DashboardShell from '@/components/dashboard/DashboardShell';
 import { useAuth } from '@/components/auth-provider';
-import { fetchDiabetesHistory } from '@/lib/diabetes-api';
-import '@/components/diabetes/diabetes.css';
+import { fetchDiabetesHistory } from '@/features/diabetes/lib/api';
+import '@/features/diabetes/components/diabetes.css';
 
 export default function DiabetesDashboardPage() {
   const { token, user } = useAuth() || {};
